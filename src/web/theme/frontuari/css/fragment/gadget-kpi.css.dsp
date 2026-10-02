@@ -31,7 +31,7 @@
 }
 
 .kpi-title {
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 	font-size: 35px;
 	font-weight: bold;
 	text-align: center;
@@ -40,7 +40,7 @@
 }
 
 .kpi-text {
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 	font-size: 15px;
 	text-align: center;
 	padding: 5px;

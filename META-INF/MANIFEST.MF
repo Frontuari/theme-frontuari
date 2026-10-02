@@ -8,4 +8,4 @@ Bundle-Vendor: Frontuari, C.A. <https://frontuari.net>
 Fragment-Host: org.adempiere.ui.zk
 Automatic-Module-Name: net.frontuari.theme
 Bundle-RequiredExecutionEnvironment: JavaSE-17
-Jetty-WarPrependFragmentResourcePath: /
+Import-Package: org.zkoss.image

@@ -30,7 +30,7 @@
 					<button id="btnCurrentDate" label="${today}" sclass="btn-small"/>
 				    <separator orient="vertical" spacing="2px"/>
 					<label id="lblDate"/>
-					<toolbarbutton id="btnRefresh" label="${refresh}" class="refresh"/>
+					<button id="btnRefresh" label="${refresh}" sclass="btn-small"/>
 					<toolbarbutton id="btnCal" image="${calendarIcon}" class="${calIconClass}"/>
 				</div>
 			</hbox>
