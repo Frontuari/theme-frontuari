@@ -4,16 +4,14 @@ Copyright (C) 2009 Low Heng Sin
 Copyright (C) 2009 Idalica Corporation
 -->
 <zk>
-
-<div style="background-color: #E5E5E5; margin: 5px;">
-	<hbox align="center">
-		<a href="https://frontuari.net" tooltiptext="Powered by Frontuari, C.A." target="_blank"><image src="~./theme/frontuari/images/logo-login-frontuari.png"/></a>
-		<label value="iDempiere 12 Kudos LVE"
-			style="font-family:Arial,sans-serif; color:#578BB8; font-size:1.5em; font-weight: bold;" />
-	</hbox>
+<div sclass="ftu-vendor-hero">
+	<a href="https://frontuari.net" tooltiptext="Frontuari Prime C.A. — Proyectos de Recursos Integrados y Modernización Empresarial" target="_blank" sclass="ftu-vendor-logo-link">
+		<image src="~./theme/frontuari/images/frontuari-prime-logo-white.svg" sclass="ftu-vendor-logo-img"/>
+	</a>
+	<div sclass="ftu-vendor-divider"/>
+	<label value="Proyectos de Recursos Integrados y Modernización Empresarial" sclass="ftu-vendor-tagline"/>
+	<div sclass="ftu-vendor-edition-badge">
+		<label value="iDempiere 12 Kudos · LVE" sclass="ftu-vendor-edition-text"/>
+	</div>
 </div>
-<div style="height: 90px">
-	<space/>
-</div>
-
 </zk>

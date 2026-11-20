@@ -7,7 +7,7 @@ Copyright (C) 2009 Idalica Corporation
 <?component name="loginInfo" inline="true" macroURI="~./theme/frontuari/zul/login/login-info.zul"?>
 <?component name="versionInfo" inline="true" macroURI="~./theme/frontuari/zul/login/version-info.zul"?>
 <?component name="loginLinks" inline="true" macroURI="~./theme/frontuari/zul/login/login-links.zul"?>
-<div>
+<div sclass="ftu-login-sidebar">
 	<vendorLogo/>
 	<loginInfo if="${desktop.execution.serverName.equals(&quot;127.0.0.1&quot;) or desktop.execution.serverName.startsWith(&quot;demo&quot;) or desktop.execution.serverName.startsWith(&quot;test.&quot;) or desktop.execution.serverName.startsWith(&quot;test-&quot;) or desktop.execution.serverName.startsWith(&quot;triage&quot;)}"/>
 	<versionInfo/>

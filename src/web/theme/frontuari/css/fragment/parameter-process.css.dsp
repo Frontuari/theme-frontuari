@@ -1,8 +1,8 @@
-<%-- process modal dialog --%>
+<%-- Frontuari Prime — Process & Report Parameter Dialogs --%>
 .process-modal-dialog {
-	width: 600px;
+	width: 620px;
 }
-.process-modal-dialog .main-parameter-layout{
+.process-modal-dialog .main-parameter-layout {
 	height: auto;
 	flex-basis: auto;
 }
@@ -11,7 +11,7 @@
 }
 @media screen and (max-width: 600px) {
 	.process-modal-dialog {
-		width: 100%;
+		width: 96vw;
 	}
 }
 
@@ -25,48 +25,45 @@
 .input-paramenter-layout,
 .option-paramenter-layout,
 .report-option-container,
-.bottom-container{
+.bottom-container {
 	width: 100%;
 }
 .report-option-container {
 	display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    align-items: center;
+	flex-wrap: wrap;
+	flex-direction: row;
+	align-items: center;
 }
-
 .report-option-container div {
-    padding: 2px;
+	padding: 2px;
 }
 
-/* Chromium based browsers + Safari */
 @supports (not (-moz-appearance: none)) {
 	.report-option-container {
 		height: 100% !important;
 	}
 }
 
-<%-- process/report parameters --%>
-.top-parameter-layout{
+.top-parameter-layout {
 	overflow: auto;
 	padding-bottom: 2vh;
 	flex-basis: auto;
 }
 
-<%-- run history and action buttons --%>
-.bottom-parameter-layout{
-	padding: 4px;
-	border-top: 1px solid rgba(0, 0, 0, 0.2);
+.bottom-parameter-layout {
+	padding: 8px 12px;
+	border-top: 1px solid var(--ftu-border-subtle);
+	background: var(--ftu-bg-surface-subtle);
 	overflow: visible;
 }
-.bottom-container{
+.bottom-container {
 	overflow: hidden;
 }
-.save-parameter-container{
+.save-parameter-container {
 	overflow-x: auto;
 	overflow-y: hidden;
 }
-.button-container{
+.button-container {
 	float: right;
 	overflow: hidden;
 	padding: 4px;
@@ -77,81 +74,56 @@
 	}
 }
 @media screen and (min-width: 501px) {
-	.save-parameter-container .saved-parameter-list > input::-webkit-input-placeholder {
-		color: white;
+	.save-parameter-container .saved-parameter-list > input::-webkit-input-placeholder,
+	.option-input-parameter.print-format-list > input::-webkit-input-placeholder {
+		color: transparent;
 	}
-}
-@media screen and (min-width: 501px) {
-	.save-parameter-container .saved-parameter-list > input::-moz-placeholder {
-		color: white;
-	}
-}
-@media screen and (min-width: 501px) {
-	.save-parameter-container .saved-parameter-list > input::-ms-input-placeholder {
-		color: white;
+	.save-parameter-container .saved-parameter-list > input::-moz-placeholder,
+	.option-input-parameter.print-format-list > input::-moz-placeholder {
+		color: transparent;
 	}
 }
 
-<%-- process help text --%>
-.message-parameter{
-	max-height: 300pt; 
-	overflow: auto; 
-	margin: 10px;
-	line-height: normal;
+.message-parameter {
+	max-height: 300pt;
+	overflow: auto;
+	margin: 12px 14px;
+	line-height: 1.45;
+	color: var(--ftu-text-secondary);
 }
-
 .message-parameter p {
 	margin-bottom: 10px;
 }
 
-<%-- execution result panel --%>
 .result-parameter-layout {
 	overflow: auto;
 }
 
-<%-- process parameters --%>
-.input-paramenter-layout{
-	width: 70%;
+.input-paramenter-layout {
+	width: 74%;
 	margin-left: 5%;
-	margin-right: 25%;
+	margin-right: 21%;
 }
 @media screen and (max-width: 700px) {
-	.input-paramenter-layout{
+	.input-paramenter-layout {
 		width: 90% !important;
 		margin-left: 2% !important;
 		margin-right: 8% !important;
 	}
 }
 @media screen and (max-width: 500px) {
-	.input-paramenter-layout{
+	.input-paramenter-layout {
 		width: 100% !important;
 		margin-left: 0 !important;
 		margin-right: 0 !important;
 	}
-}
-.popup-dialog .input-paramenter-layout{
-	width: 90%;
-}
-@media screen and (max-width: 500px) {
 	.option-input-parameter.z-label.print-format-label,
 	.option-input-parameter.z-label.view-report-label {
 		display: none;
-	}		
-}
-@media screen and (min-width: 501px) {
-	.option-input-parameter.print-format-list > input::-webkit-input-placeholder {
-		color: white;
 	}
 }
-@media screen and (min-width: 501px) {
-	.option-input-parameter.print-format-list > input::-moz-placeholder {
-		color: white;
-	}
-}
-@media screen and (min-width: 501px) {
-	.option-input-parameter.print-format-list > input::-ms-input-placeholder {
-		color: white;
-	}
+.popup-dialog .input-paramenter-layout {
+	width: 90%;
 }
 @media screen and (max-width: 400px) {
 	.option-input-parameter.print-format-list {

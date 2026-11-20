@@ -1,3 +1,4 @@
+<%-- Frontuari Prime — KPI Dashboard Gadgets (Galano Grotesque Metrics + Corbel Subtitles) --%>
 .kpi-arrow {
 	border: solid;
 	border-width: 0 3px 3px 0;
@@ -23,35 +24,39 @@
 }
 
 .kpi-data-negative {
-	color: red;
+	color: var(--ftu-danger);
 }
 
 .kpi-data-positive {
-	color: green;
+	color: var(--ftu-success);
 }
 
 .kpi-title {
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-	font-size: 35px;
-	font-weight: bold;
+	font-family: var(--ftu-font-sans);
+	font-size: 34px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ftu-brand-text);
 	text-align: center;
-	padding: 5px;
-	padding-bottom: 10px;
+	padding: 6px 6px 8px 6px;
 }
 
+<%-- Corbel Secondary Font strictly for featured KPI callout titles (Manual Page 13) --%>
 .kpi-text {
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-	font-size: 15px;
+	font-family: var(--ftu-font-display);
+	font-size: 15.5px;
+	font-weight: 700;
+	color: var(--ftu-text-primary);
 	text-align: center;
-	padding: 5px;
+	padding: 4px 6px;
 }
 
 .kpi-sub-text {
-	font-family: Arial, Helvetica, sans-serif;
-	font-size: 13px;
+	font-family: var(--ftu-font-sans);
+	font-size: 12.5px;
 	text-align: center;
-	padding: 5px;
-	color: grey;
+	padding: 4px 6px;
+	color: var(--ftu-text-muted);
 }
 
 .kpi-inline {

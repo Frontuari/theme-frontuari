@@ -1,15 +1,19 @@
-.info-panel .z-window-overlapped, .info-panel .z-window-highlighted {
-	background-color: #F4F4F4 !important;
+<%-- Frontuari Prime — Info Window --%>
+.info-panel .z-window-overlapped,
+.info-panel .z-window-highlighted {
+	background-color: var(--ftu-bg-surface) !important;
 }
 .info-panel .z-window-highlighted .z-window-content {
-	padding: 0px;
+	padding: 0;
 }
 .info-panel.z-window .z-borderlayout > div > .z-north {
 	max-height: 50%;
+	background: var(--ftu-bg-canvas);
 }
 
 .info-panel .z-grid {
 	border: none !important;
+	background: transparent;
 }
 
 .info-panel .z-listbox {
@@ -24,8 +28,10 @@
 
 .info-panel .z-south {
 	margin-top: 2px;
+	background: var(--ftu-bg-surface-subtle);
 }
 
-.info-panel .statusBar > div > .z-west,  .info-panel .statusBar > div > .z-east {
+.info-panel .statusBar > div > .z-west,
+.info-panel .statusBar > div > .z-east {
 	border: none;
 }

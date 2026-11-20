@@ -1,93 +1,81 @@
+<%-- Frontuari Prime — Online Help Window --%>
 .help-window {
 	position: relative;
+	color: var(--ftu-text-primary);
 }
 .help-window-header {
-	padding: 10px 0 10px 20px;
+	padding: 12px 20px;
 }
 .help-window-title {
-	color: #FF0000;
-}
-.help-window-description {
-}
-.help-window-help {
+	font-family: var(--ftu-font-display);
+	font-weight: 700;
+	color: var(--ftu-brand-text);
 }
 .help-window-tabs {
-	color: #0000CC;
+	color: var(--ftu-brand-text);
 }
 .help-window-content {
-	border-top: 1px solid #ddd;
-}
-.help-window-content-l {
+	border-top: 1px solid var(--ftu-border-subtle);
 }
 .help-window-content-r {
-	border-left: 1px solid #ddd;
-	padding: 5px;
+	border-left: 1px solid var(--ftu-border-subtle);
+	padding: 8px 12px;
 }
 .help-window-tab {
-	border-bottom: 1px solid #ddd;
+	border-bottom: 1px solid var(--ftu-border-subtle);
 }
 .help-window-tab-header {
-	background-color: #E6E6FA;
+	background-color: var(--ftu-table-header-bg);
 }
 .help-window-tab-name {
-	padding: 3px 15px !important;
-	color: #000066;
+	padding: 5px 15px !important;
+	color: var(--ftu-table-header-text);
+	font-weight: 600;
 }
 .help-window-tab-description {
-	padding: 3px !important;
-}
-.help-window-tab-help {
+	padding: 5px !important;
 }
 .help-window-fields {
-	border-bottom: 1px solid #ddd;
-	color: #6600CC;
-	padding: 5px 15px;
-}
-.help-window-fields-link {
+	border-bottom: 1px solid var(--ftu-border-subtle);
+	color: var(--ftu-brand-text);
+	font-weight: 600;
+	padding: 6px 15px;
 }
 .help-window-field {
-	border-bottom: 1px solid #ddd;
-	padding: 5px 15px;
+	border-bottom: 1px solid var(--ftu-border-subtle);
+	padding: 6px 15px;
 }
 .help-window-field-name {
-	color: #0000CC;
-}
-.help-window-field-description {
-}
-.help-window-field-help {
+	color: var(--ftu-brand-text);
+	font-weight: 600;
 }
 
-.help-window p, .help-window h3, .help-window h4, .help-window h5 {
+.help-window p,
+.help-window h3,
+.help-window h4,
+.help-window h5 {
 	display: inline;
 }
 
 .help-window-content-r a {
-	color: #3465a4 !important;
+	color: var(--ftu-brand-text) !important;
 	text-decoration: underline;
 }
-
 .help-window-content-r a:hover {
 	text-decoration: none;
 }
 
 .help-window-content-l a {
-	color: #000 !important;
+	color: var(--ftu-text-primary) !important;
 	text-decoration: none;
 }
-
-.help-window-content-l a:hover {
-	text-decoration: none;
-}
-
 .help-window-content-l td {
 	padding: 8px 20px;
-	border-bottom: 1px solid #ddd;
+	border-bottom: 1px solid var(--ftu-border-subtle);
 }
-
 .help-window-tab td {
 	padding: 5px 15px 0 15px;
 }
-
 .help-window-content-l tr:hover td {
-  background-color: #eee; 
+	background-color: var(--ftu-primary-soft);
 }

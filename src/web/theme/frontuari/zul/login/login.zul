@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<zk>
+<zk xmlns:w="client">
 <borderlayout id="layout" sclass="login-window">
 	<center border="none" autoscroll="true" style="background-color: transparent;">
-		<vbox pack="center" align="center" style="background-color: transparent;" hflex="1" vflex="1">
-			<window use="org.adempiere.webui.window.LoginWindow" id="loginWindow"/>
-		</vbox>
+		<div hflex="1" vflex="1" sclass="ftu-login-center-stage">
+			<div sclass="ftu-login-theme-bar">
+				<a sclass="ftu-theme-toggle ftu-theme-toggle-pill"
+				   tooltiptext="Cambiar tema (Claro / Oscuro)"
+				   w:onClick="if(window.ftuTheme){window.ftuTheme.toggle();}"/>
+			</div>
+			<window use="org.adempiere.webui.window.LoginWindow" id="loginWindow" sclass="ftu-login-window-host"/>
+		</div>
 	</center>
 	<east sclass="login-east-panel">
 		<include src="~./theme/frontuari/zul/login/login-right.zul"/>

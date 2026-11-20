@@ -1,17 +1,18 @@
-<%-- popup window for toolbar report button --%>
+<%-- Frontuari Prime — Toolbar Report Popup Window --%>
 .toolbar-popup-window {
-	border-left: 1px solid #c5c5c5;
-	border-right: 1px solid #c5c5c5;
+	border: 1px solid var(--ftu-border-default);
+	background: var(--ftu-bg-surface-elevated);
 }
 .toolbar-popup-window .z-window-content {
-	padding: 0px;
+	padding: 0;
+	background: var(--ftu-bg-surface-elevated);
 }
 .toolbar-popup-window.z-window.z-window-noheader {
-	padding: 4px;
-	padding-bottom: 0px;
+	padding: 6px;
+	padding-bottom: 0;
 }
 .toolbar-popup-window::before {
-	border-bottom: 7px solid rgba(0, 0, 0, 0.2);
+	border-bottom: 7px solid var(--ftu-border-default);
 	border-left: 7px solid transparent;
 	border-right: 7px solid transparent;
 	content: "";
@@ -21,7 +22,7 @@
 	top: -7px;
 }
 .toolbar-popup-window::after {
-	border-bottom: 6px solid #FFFFFF;
+	border-bottom: 6px solid var(--ftu-bg-surface-elevated);
 	border-left: 6px solid transparent;
 	border-right: 6px solid transparent;
 	content: "";
@@ -31,5 +32,5 @@
 	top: -6px;
 }
 .toolbar-popup-window .dialog-footer {
-	padding: 4px;
+	padding: 6px;
 }

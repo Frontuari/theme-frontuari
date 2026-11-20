@@ -1,31 +1,35 @@
+<%-- Frontuari Prime — Collapsible Form Field Groups & List Groups --%>
 tr.z-group {
-	background: #f9f9f9 repeat-x 0 0;
+	background: transparent;
 }
 
-.z-group-header .z-label {
-	color: #5687a8;
+.z-group-header .z-label,
+.z-group .z-group-content {
+	color: var(--ftu-brand-text);
 	width: auto;
-	font-weight: bold;
-	font-size: 11px;
+	font-weight: 600;
+	font-size: 12.5px;
+	letter-spacing: 0.01em;
 }
 
 .z-group td.z-group-inner {
 	overflow: hidden !important;
-	border-bottom: 1px solid #5687a8 !important;
-	border-top: 0px !important;
-	padding: 1px 2px;
-	background: #fff !important;
+	border-bottom: 1.5px solid var(--ftu-primary-border) !important;
+	border-top: 0 !important;
+	padding: 8px 4px 4px 4px;
+	background: transparent !important;
 }
+
 .mobile .z-group td.z-group-inner {
-    padding: 8px 2px;
+	padding: 10px 4px 6px 4px;
 }
 .mobile .z-group td.z-group-inner .z-group-icon {
-    height: 24px;
-    line-height: 24px;
-    font-size: 20px;
+	height: 24px;
+	line-height: 24px;
+	font-size: 20px;
 }
 .mobile .z-group td.z-group-inner .z-label {
-    line-height: 24px;
+	line-height: 24px;
 }
 
 .z-group-icon {
@@ -33,6 +37,7 @@ tr.z-group {
 	font-family: FontAwesome;
 	font-weight: normal;
 	font-style: normal;
+	color: var(--ftu-brand-text);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
@@ -46,9 +51,21 @@ tr.z-group {
 }
 
 div.z-listbox-body .z-listgroup-header {
-	padding-top: 4px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgb(207, 207, 207);
+	padding-top: 5px;
+	padding-bottom: 5px;
+	border-bottom: 1px solid var(--ftu-border-default);
+}
+.z-listgroup-inner {
+	background: var(--ftu-bg-surface-subtle) !important;
+	border-color: var(--ftu-border-default) !important;
+}
+.z-listgroup.z-listgroup-open .z-listgroup-inner {
+	border-bottom: 2px solid var(--ftu-brand-text) !important;
+}
+.z-listgroup.z-listgroup-open .z-listgroup-inner .z-listgroup-icon,
+.z-listgroup.z-listgroup-open .z-listgroup-inner .z-listcell-content {
+	color: var(--ftu-brand-text) !important;
+	font-weight: 600;
 }
 .z-listgroup-header-content > .z-listitem-checkable.z-listitem-checkbox {
 	display: none;
@@ -61,6 +78,7 @@ div.z-listbox-body .z-listgroup-header {
 	width: 22px;
 	font-size: 18px;
 	padding-top: 2px;
+	color: var(--ftu-brand-text);
 }
 .z-icon-listgroup-close::before {
 	content: "\f105";

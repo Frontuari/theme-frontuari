@@ -63,13 +63,13 @@
 .z-icon-ErrorMessageBox:before {
 	content: "\f057";
 	font-size: 32px;
-	color: red;
+	color: var(--ftu-danger);
 	font-family: FontAwesome;
 }
 .z-icon-ExclamationMessageBox:before {
 	content: "\f06a";
 	font-size: 32px;
-	color: yellow;
+	color: var(--ftu-warning);
 	font-family: FontAwesome;
 	font-weight: 900;
 }
@@ -154,7 +154,7 @@
 .z-icon-InfoMessageBox:before {
 	content: "\f05a";
 	font-size: 32px;
-	color: blue;
+	color: var(--ftu-brand-text);
 	font-family: FontAwesome;
 	font-weight: 900;
 }
@@ -302,7 +302,7 @@
 .z-icon-QuestionMessageBox:before {
 	content: "\f059";
 	font-size: 32px;
-	color: green;
+	color: var(--ftu-success);
 	font-family: FontAwesome;
 }
 .z-icon-QuickForm:before {

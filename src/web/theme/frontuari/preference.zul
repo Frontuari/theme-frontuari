@@ -1,9 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <zk>
+<script>
+<![CDATA[
+(function() {
+	var STORAGE_KEY = "ftu.theme.mode";
+	function readStoredMode() {
+		try {
+			var saved = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+			if (saved === "dark" || saved === "light") {
+				return saved;
+			}
+		} catch (e) {}
+		return "light";
+	}
+	function syncDOM(mode) {
+		var root = document.documentElement;
+		root.setAttribute("data-ftu-theme", mode);
+		root.style.colorScheme = mode;
+		var isDark = mode === "dark";
+		var isEs = ((navigator.language || document.documentElement.lang || "es").toLowerCase().indexOf("es") === 0);
+		var fallbackLightTip = isEs ? "Cambiar a modo claro" : "Switch to light mode";
+		var fallbackDarkTip = isEs ? "Cambiar a modo oscuro" : "Switch to dark mode";
+		var toggles = document.querySelectorAll(".ftu-theme-toggle");
+		for (var i = 0; i < toggles.length; i++) {
+			var btn = toggles[i];
+			btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+			btn.setAttribute("data-mode", mode);
+			var lightTip = btn.getAttribute("data-tip-light") || fallbackLightTip;
+			var darkTip = btn.getAttribute("data-tip-dark") || fallbackDarkTip;
+			btn.setAttribute("title", isDark ? lightTip : darkTip);
+		}
+		var imgs = document.querySelectorAll("img[data-ftu-light-src][data-ftu-dark-src]");
+		for (var j = 0; j < imgs.length; j++) {
+			var img = imgs[j];
+			var targetSrc = isDark ? img.getAttribute("data-ftu-dark-src") : img.getAttribute("data-ftu-light-src");
+			if (targetSrc && img.getAttribute("src") !== targetSrc) {
+				img.setAttribute("src", targetSrc);
+			}
+		}
+	}
+	window.ftuTheme = {
+		getMode: readStoredMode,
+		setMode: function(mode) {
+			var normalized = mode === "dark" ? "dark" : "light";
+			try {
+				if (window.localStorage) {
+					window.localStorage.setItem(STORAGE_KEY, normalized);
+				}
+			} catch (e) {}
+			syncDOM(normalized);
+		},
+		toggle: function() {
+			var next = readStoredMode() === "dark" ? "light" : "dark";
+			this.setMode(next);
+			return next;
+		},
+		syncUI: function() {
+			syncDOM(readStoredMode());
+		}
+	};
+	syncDOM(readStoredMode());
+	if (window.zk && typeof window.zk.afterMount === "function") {
+		window.zk.afterMount(function() {
+			window.ftuTheme.syncUI();
+		});
+	}
+})();
+]]>
+</script>
 <script defer="true">
 <![CDATA[
-    adempiere.set("zkTimeoutURL", "sessiontimeout.zul");
-]]>	
+	adempiere.set("zkTimeoutURL", "sessiontimeout.zul");
+	if (window.ftuTheme) {
+		window.ftuTheme.syncUI();
+	}
+]]>
 </script>
 <zscript>
 <![CDATA[
@@ -12,15 +83,13 @@
 	import org.compiere.model.MSysConfig;
 	import org.zkoss.zul.theme.Themes;
 	import org.zkoss.zk.ui.Executions;
-	
+
 	Env.setContext(Env.getCtx(), ITheme.ZK_TOOLBAR_BUTTON_SIZE, "24");
-	/* Set the next variable if you want to control browser title in theme */
-	/* Env.setContext(Env.getCtx(), "#ZK_BROWSER_TITLE", "iDempiere"); */
 	Env.setContext(Env.getCtx(), ITheme.USE_CSS_FOR_WINDOW_SIZE, "Y");
-	Env.setContext(Env.getCtx(), ITheme.USE_FONT_ICON_FOR_IMAGE, MSysConfig.getBooleanValue(MSysConfig.ZK_THEME_USE_FONT_ICON_FOR_IMAGE, false));
-	var setZkTheme = "frontuari";
+	Env.setContext(Env.getCtx(), ITheme.USE_FONT_ICON_FOR_IMAGE, MSysConfig.getBooleanValue(MSysConfig.ZK_THEME_USE_FONT_ICON_FOR_IMAGE, true));
+	var setZkTheme = "iceblue_c";
 	Themes.setTheme(Executions.getCurrent(), setZkTheme);
-	Executions.getCurrent().setAttribute("Themes.setTheme",setZkTheme);
+	Executions.getCurrent().setAttribute("Themes.setTheme", setZkTheme);
 ]]>
 </zscript>
 </zk>

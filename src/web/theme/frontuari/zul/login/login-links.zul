@@ -4,23 +4,11 @@ Copyright (C) 2009 Low Heng Sin
 Copyright (C) 2009 Idalica Corporation
 -->
 <zk>
-
-<style>
-	.loginLinksBox {
-		padding: 0;
-		margin: 0;
-		padding-left: 3px;
-		font-size: 8pt;
-		background-color: transparent;
-	}
-</style>
-
-<div class="loginLinksBox"
-	style="position: absolute; bottom: 30px;">
-
-	<toolbarbutton href="http://www.zkoss.org" image="~./theme/frontuari/images/zkpowered_s.png"
-		tooltiptext="Powered by Zk" target="_blank"
-		/>
+<div sclass="loginLinksBox">
+	<hbox align="center" pack="justify" hflex="1">
+		<a href="https://frontuari.net" target="_blank" label="frontuari.net" sclass="ftu-footer-site-link"/>
+		<toolbarbutton href="https://www.zkoss.org" image="~./theme/frontuari/images/zkpowered_s.png"
+			tooltiptext="Powered by ZK" target="_blank" sclass="ftu-zk-powered-btn"/>
+	</hbox>
 </div>
-
 </zk>
