@@ -120,11 +120,40 @@ div.wc-highlighted-none {
 	padding: 0;
 }
 .popup-dialog .dialog-content {
-	padding: 12px 14px !important;
+	padding: 14px 16px !important;
+}
+
+<%-- Dark Mode Messagebox & ProcessInfoDialog Overrides (overrides hardcoded contentStyle="background-color:#ffffff;") --%>
+html[data-ftu-theme="dark"] .popup-dialog > .z-window-content,
+html[data-ftu-theme="dark"] .z-messagebox-window > .z-window-content,
+html[data-ftu-theme="dark"] .z-window-modal > .z-window-content,
+html[data-ftu-theme="dark"] .z-window-highlighted > .z-window-content,
+html[data-ftu-theme="dark"] .z-window-overlapped > .z-window-content,
+html[data-ftu-theme="dark"] .z-window > .z-window-content[style*="background-color:#fff" i],
+html[data-ftu-theme="dark"] .z-window > .z-window-content[style*="background-color: #fff" i],
+html[data-ftu-theme="dark"] .z-window > .z-window-content[style*="background-color:white" i],
+html[data-ftu-theme="dark"] .z-window > .z-window-content[style*="background-color: white" i],
+html[data-ftu-theme="dark"] .z-window[style*="background-color: white" i],
+html[data-ftu-theme="dark"] .z-window[style*="background-color:#fff" i],
+html[data-ftu-theme="dark"] .z-panel[style*="background-color: white" i],
+html[data-ftu-theme="dark"] .z-div[style*="background-color: white" i] {
+	background: var(--ftu-bg-surface) !important;
+	background-color: var(--ftu-bg-surface) !important;
+	color: var(--ftu-text-primary) !important;
+}
+html[data-ftu-theme="dark"] .popup-dialog .dialog-content,
+html[data-ftu-theme="dark"] .popup-dialog .dialog-content td,
+html[data-ftu-theme="dark"] .popup-dialog .dialog-content .z-div,
+html[data-ftu-theme="dark"] .popup-dialog .dialog-content .z-vbox,
+html[data-ftu-theme="dark"] .popup-dialog .dialog-content .z-hbox,
+html[data-ftu-theme="dark"] .popup-dialog .dialog-content .z-label:not([class*="MessageBox"]) {
+	background-color: transparent !important;
+	color: #f1f5f9 !important;
 }
 
 .popup-dialog.z-window-overlapped .dialog-footer,
-.popup-dialog.z-window-highlighted .dialog-footer {
+.popup-dialog.z-window-highlighted .dialog-footer,
+.popup-dialog.z-window-modal .dialog-footer {
 	padding: 12px 16px 10px 16px !important;
 }
 .popup-dialog.z-window.z-window-overlapped.z-window-shadow,

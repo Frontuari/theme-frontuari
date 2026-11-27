@@ -31,7 +31,7 @@
 .z-doublespinner-input {
 	background-color: var(--ftu-bg-input);
 	color: var(--ftu-text-primary);
-	border: 1px solid var(--ftu-border-default);
+	border: 1px solid var(--ftu-input-border);
 	border-radius: var(--ftu-radius-sm);
 	min-height: 26px;
 	padding: 4px 7px;
@@ -45,6 +45,13 @@
 .z-spinner-input,
 .z-doublespinner-input {
 	padding-right: 28px;
+}
+
+.z-combobox-input.z-combobox-input-full,
+.z-bandbox-input.z-bandbox-input-full,
+.z-datebox-input.z-datebox-input-full,
+.z-timebox-input.z-timebox-input-full {
+	padding-right: 7px;
 }
 
 .z-textbox:hover,
@@ -100,7 +107,7 @@ select:focus {
 .z-doublespinner-button {
 	background-color: var(--ftu-bg-surface-subtle);
 	color: var(--ftu-text-secondary);
-	border: 1px solid var(--ftu-border-default);
+	border: 1px solid var(--ftu-input-border);
 	border-radius: 0 var(--ftu-radius-sm) var(--ftu-radius-sm) 0;
 	min-height: 26px;
 	height: 26px;
@@ -130,41 +137,57 @@ select:focus {
 	color: var(--ftu-brand-text);
 }
 
-<%-- Readonly & Disabled States --%>
+<%-- Readonly & Disabled States (Clear Distinction Across Light & Dark Modes) --%>
 .z-combobox-disabled,
 .z-combobox[disabled] {
-	color: var(--ftu-text-secondary) !important;
+	color: var(--ftu-text-readonly) !important;
 	cursor: default !important;
 }
 .z-combobox-disabled > input,
 .z-bandbox-disabled > input,
 .z-datebox-disabled > input,
-.z-timebox-disabled > input {
-	color: var(--ftu-text-secondary) !important;
-	background-color: var(--ftu-bg-surface-muted) !important;
-	border-color: var(--ftu-border-subtle) !important;
+.z-timebox-disabled > input,
+.z-spinner-disabled > input,
+.z-doublespinner-disabled > input,
+.z-datebox-readonly > input,
+.z-timebox-readonly > input,
+.z-spinner-readonly > input,
+.z-doublespinner-readonly > input {
+	color: var(--ftu-text-readonly) !important;
+	background-color: var(--ftu-bg-input-readonly) !important;
+	border: 1px solid var(--ftu-input-readonly-border) !important;
 	cursor: default !important;
 }
 .z-combobox-disabled > a,
 .z-combobox-disabled > span,
 .z-bandbox-disabled > a,
-.z-datebox-disabled > a {
-	background-color: var(--ftu-bg-surface-muted) !important;
+.z-datebox-disabled > a,
+.z-timebox-disabled > a,
+.z-timebox-disabled > span,
+.z-spinner-disabled > a,
+.z-spinner-disabled > span,
+.z-doublespinner-disabled > a,
+.z-doublespinner-disabled > span,
+.z-datebox-readonly .z-datebox-button,
+.z-timebox-readonly .z-timebox-button,
+.z-spinner-readonly .z-spinner-button,
+.z-doublespinner-readonly .z-doublespinner-button {
+	background-color: var(--ftu-bg-input-readonly) !important;
 	color: var(--ftu-text-disabled) !important;
-	border-color: var(--ftu-border-subtle) !important;
+	border-color: var(--ftu-input-readonly-border) !important;
 }
 .z-combobox-text-disabled {
-	background-color: var(--ftu-bg-surface-muted) !important;
+	background-color: var(--ftu-bg-input-readonly) !important;
 }
-.z-combobox-readonly > input,
-.z-bandbox-readonly > input,
-.z-datebox-readonly > input {
-	background-color: var(--ftu-bg-surface-muted);
+<%-- Active non-typing dropdowns (e.g. Select Query / Report Type) remain interactive --%>
+.z-combobox-readonly:not(.z-combobox-disabled) > input,
+.z-bandbox-readonly:not(.z-bandbox-disabled) > input {
+	background-color: var(--ftu-bg-input);
 	color: var(--ftu-text-primary);
+	border-color: var(--ftu-input-border);
 }
-.z-combobox-readonly .z-combobox-button,
-.z-bandbox-readonly .z-bandbox-button,
-.z-datebox-readonly .z-datebox-button {
+.z-combobox-readonly:not(.z-combobox-disabled) .z-combobox-button,
+.z-bandbox-readonly:not(.z-bandbox-disabled) .z-bandbox-button {
 	background-color: var(--ftu-bg-surface-subtle);
 	color: var(--ftu-text-secondary);
 }
@@ -178,33 +201,44 @@ select:focus {
 .z-longbox-readonly,
 .z-doublebox-readonly,
 .z-decimalbox-readonly,
-.z-datebox-readonly,
-.z-timebox-readonly,
 .editor-input-disd,
 .z-textbox[readonly],
 .z-intbox[readonly],
 .z-longbox[readonly],
 .z-doublebox[readonly],
 .z-decimalbox[readonly],
-.z-datebox[readonly],
-.z-timebox[readonly] {
-	background-color: var(--ftu-bg-surface-muted);
-	color: var(--ftu-text-primary);
-	border-color: var(--ftu-border-subtle);
-}
-
+.z-datebox-input[readonly],
+.z-timebox-input[readonly],
+.z-spinner-input[readonly],
+.z-doublespinner-input[readonly],
 .z-textbox[disabled],
 .z-intbox[disabled],
 .z-longbox[disabled],
 .z-doublebox[disabled],
 .z-decimalbox[disabled],
-.z-datebox[disabled],
-.z-timebox[disabled] {
-	color: var(--ftu-text-secondary) !important;
-	background-color: var(--ftu-bg-surface-muted) !important;
+.z-datebox-input[disabled],
+.z-timebox-input[disabled],
+.z-spinner-input[disabled],
+.z-doublespinner-input[disabled] {
+	background-color: var(--ftu-bg-input-readonly) !important;
+	color: var(--ftu-text-readonly) !important;
+	border: 1px solid var(--ftu-input-readonly-border) !important;
 	cursor: default !important;
 	opacity: 1 !important;
-	border: 1px solid var(--ftu-border-subtle);
+}
+
+<%-- Active composite lookup boxes (Location, Locator, PAttribute) whose button is enabled stay visually editable --%>
+html[data-ftu-theme="dark"] .editor-box:has(> .editor-button:not([disabled])) > .editor-input[readonly]:not(.editor-input-disd) {
+	background-color: var(--ftu-bg-input) !important;
+	color: var(--ftu-text-primary) !important;
+	border-color: var(--ftu-input-border) !important;
+	cursor: pointer !important;
+}
+
+.z-chosenbox.z-chosenbox-disabled {
+	background-color: var(--ftu-bg-input-readonly) !important;
+	border-color: var(--ftu-input-readonly-border) !important;
+	color: var(--ftu-text-readonly) !important;
 }
 
 <%-- Workaround for IDEMPIERE-692 --%>
@@ -260,8 +294,28 @@ select:focus {
 	transform: translateY(-1px);
 }
 
-input[type="checkbox"]:checked {
+input[type="checkbox"]:not([disabled]):checked,
+input[type="checkbox"]:not([disabled]):indeterminate {
 	background-color: var(--ftu-primary);
+	border-color: var(--ftu-primary);
+	color: #ffffff;
+}
+html:not([data-ftu-theme="dark"]) input[type="checkbox"][disabled]:checked,
+html:not([data-ftu-theme="dark"]) input[type="checkbox"][disabled]:indeterminate {
+	background-color: #4f77b3 !important;
+	border-color: #3d639c !important;
+	color: #ffffff !important;
+	-webkit-text-fill-color: #ffffff;
+	accent-color: #4f77b3;
+	opacity: 1 !important;
+}
+html:not([data-ftu-theme="dark"]) input[type="checkbox"][disabled]:checked::before,
+html:not([data-ftu-theme="dark"]) input[type="checkbox"][disabled]:indeterminate::before {
+	color: #ffffff !important;
+}
+html:not([data-ftu-theme="dark"]) input[type="checkbox"][disabled]:not(:checked):not(:indeterminate) {
+	background-color: var(--ftu-bg-input-readonly) !important;
+	border-color: var(--ftu-border-default) !important;
 }
 input[type="checkbox"]:focus {
 	border-color: var(--ftu-primary);

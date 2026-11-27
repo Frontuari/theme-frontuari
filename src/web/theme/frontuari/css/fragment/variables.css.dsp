@@ -107,6 +107,10 @@ html[data-ftu-theme="light"] {
 	--ftu-bg-surface-muted: #edf1f6;
 	--ftu-bg-input: #ffffff;
 	--ftu-input-focus-bg: #f9fbff;
+	--ftu-input-border: #cfd7e3;
+	--ftu-bg-input-readonly: #edf1f6;
+	--ftu-input-readonly-border: #e4e9f1;
+	--ftu-text-readonly: #141c2b;
 	--ftu-header-bg: linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%);
 	--ftu-header-border: #dde4ef;
 	--ftu-sidebar-bg: #f6f9fd;
@@ -208,8 +212,12 @@ html[data-ftu-theme="dark"] {
 	--ftu-bg-surface-elevated: #1b2940;
 	--ftu-bg-surface-subtle: #121c2d;
 	--ftu-bg-surface-muted: #101827;
-	--ftu-bg-input: #0e1625;
-	--ftu-input-focus-bg: #132036;
+	--ftu-bg-input: #09111f;
+	--ftu-input-focus-bg: #0f1d35;
+	--ftu-input-border: #436496;
+	--ftu-bg-input-readonly: #243349;
+	--ftu-input-readonly-border: #364966;
+	--ftu-text-readonly: #cbd5e1;
 	--ftu-header-bg: linear-gradient(180deg, #131e31 0%, #0f1828 100%);
 	--ftu-header-border: #22314a;
 	--ftu-sidebar-bg: #111a2b;

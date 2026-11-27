@@ -94,9 +94,54 @@
 .message-parameter p {
 	margin-bottom: 10px;
 }
+.message-parameter hr {
+	border: none;
+	border-top: 1px solid var(--ftu-border-default);
+	margin: 10px 0;
+}
 
 .result-parameter-layout {
 	overflow: auto;
+}
+.result-parameter-layout .message-parameter {
+	max-height: none;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+<%-- Dark Mode Process Completion Summary & Log Readability (replaces unreadable #0000FF font color with crisp white) --%>
+html[data-ftu-theme="dark"] .message-parameter,
+html[data-ftu-theme="dark"] .result-parameter-layout,
+html[data-ftu-theme="dark"] .result-parameter-layout .message-parameter,
+html[data-ftu-theme="dark"] .result-parameter-layout .message-parameter p,
+html[data-ftu-theme="dark"] .result-parameter-layout .z-html,
+html[data-ftu-theme="dark"] .result-parameter-layout .z-label {
+	color: #ffffff !important;
+}
+html[data-ftu-theme="dark"] .message-parameter font:not([color="#FF0000" i]):not([color="red" i]),
+html[data-ftu-theme="dark"] .result-parameter-layout font:not([color="#FF0000" i]):not([color="red" i]) {
+	color: #ffffff !important;
+}
+html[data-ftu-theme="dark"] .message-parameter font[color="#FF0000" i],
+html[data-ftu-theme="dark"] .message-parameter font[color="red" i],
+html[data-ftu-theme="dark"] .result-parameter-layout font[color="#FF0000" i],
+html[data-ftu-theme="dark"] .result-parameter-layout font[color="red" i] {
+	color: var(--ftu-danger) !important;
+}
+html[data-ftu-theme="dark"] .result-parameter-layout table#logrecords {
+	border-collapse: collapse;
+	border-color: var(--ftu-border-default);
+	color: #ffffff;
+	margin: 8px 14px;
+	width: calc(100% - 28px) !important;
+}
+html[data-ftu-theme="dark"] .result-parameter-layout table#logrecords td {
+	padding: 6px 10px;
+	border: 1px solid var(--ftu-border-subtle);
+	color: #ffffff;
+}
+html[data-ftu-theme="dark"] .result-parameter-layout table#logrecords td:empty {
+	display: none;
 }
 
 .input-paramenter-layout {
