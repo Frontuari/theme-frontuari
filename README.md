@@ -40,7 +40,8 @@
 theme-frontuari/
 ├── README.md                                       # Documentación técnica del fragmento
 ├── doc/                                            # Documentación funcional versionada
-│   └── net.frontuari.theme_v1.0.0.md
+│   ├── net.frontuari.theme_v1.0.0.md
+│   └── net.frontuari.theme_v1.0.1.md
 ├── META-INF/
 │   ├── MANIFEST.MF                                 # Fragment-Host: org.adempiere.ui.zk
 │   └── 2Pack_1.0.0_SysConfigTheme.zip              # 2Pack manual con 5 variables AD_SysConfig de tema
@@ -82,9 +83,10 @@ Este plugin es un **Fragmento OSGi** (`Fragment-Host: org.adempiere.ui.zk`) y **
 Este plugin **no crea ni modifica tablas ni columnas** en la base de datos de iDempiere (no contiene modelos `X_*`/`M_*`/`I_*` ni scripts DDL).
 
 #### Observaciones de Auditoría Técnica (Evidencia en Código)
-1. **Aplicación manual del `2Pack`:** Al tratarse de un **Fragmento OSGi** (sin `Bundle-Activator`), el archivo `META-INF/2Pack_1.0.0_SysConfigTheme.zip` **no se importa automáticamente** al instalar el JAR; debe cargarse manualmente por la ventana *Pack In* o configurarse directamente en *System Configurator*.
-2. **Propiedad `${revision}` en `pom.xml`:** `pom.xml` referencia `<version>${revision}</version>` para el parent `org.idempiere.parent` sin declarar `<properties><revision>12.0.0-SNAPSHOT</revision></properties>` localmente; al compilar en solitario se debe pasar `-Drevision=12.0.0-SNAPSHOT`.
-3. **JAR precompilado versionado en el repositorio:** Existe un binario antiguo en `plugins/net.frontuari.theme_12.0.0.202501160906.jar` dentro del control de versiones.
+1. **`[PENDIENTE AD / 2Pack]` Aplicación manual del `2Pack`:** Al tratarse de un **Fragmento OSGi** (sin `Bundle-Activator`), el archivo `META-INF/2Pack_1.0.0_SysConfigTheme.zip` **no se importa automáticamente** al instalar el JAR; debe cargarse manualmente por la ventana *Pack In* (con rol `System Administrator`, una vez acoplado el fragmento sobre `org.adempiere.ui.zk`) o configurarse directamente en *System Configurator*.
+2. **`[RESUELTO v1.0.1]` Propiedad `${revision}` en `pom.xml`:** Se declaró localmente `<properties><revision>12.0.0-SNAPSHOT</revision></properties>` en `pom.xml`, permitiendo validar y compilar el fragmento directamente con `mvn clean verify` sin requerir `-Drevision=12.0.0-SNAPSHOT`.
+3. **`[RESUELTO v1.0.1]` Seguridad de tipos y ejecución ZK en `FTUHeaderPanel`:** Se sustituyó el cast directo `(Image) getFellowIfAny("logo")` por *pattern matching* seguro (`instanceof Image logoImage`) y se añadió guarda `Executions.getCurrent() != null` antes de invocar `Clients.evalJavaScript(...)` en `onCreate()` y `requestDesktopLayoutResize()`, evitando `ClassCastException` y `NullPointerException` fuera de una ejecución ZK activa.
+4. **JAR precompilado versionado en el repositorio (observación informativa):** Se conserva `plugins/net.frontuari.theme_12.0.0.202501160906.jar` en el repositorio histórico sin eliminar hasta decisión explícita del equipo.
 
 ---
 
@@ -112,7 +114,7 @@ El fragmento se compila con **Maven + Tycho** (`<packaging>eclipse-plugin</packa
 
 ```bash
 cd /opt/Development/frontuari-plugins/iD12/theme-frontuari
-mvn clean verify -Drevision=12.0.0-SNAPSHOT
+mvn clean verify
 ```
 
 ### Artefactos Generados

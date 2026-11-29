@@ -34,8 +34,7 @@ public class FTUHeaderPanel extends HeaderPanel {
 	@Override
 	protected void onCreate() {
 		super.onCreate();
-		Image logoImage = (Image) getFellowIfAny("logo");
-		if (logoImage != null) {
+		if (getFellowIfAny("logo") instanceof Image logoImage) {
 			try {
 				org.zkoss.image.Image clientLogo = ThemeManager.getClientWebLogo();
 				if (clientLogo != null) {
@@ -69,7 +68,7 @@ public class FTUHeaderPanel extends HeaderPanel {
 
 		if (ClientInfo.isMobile()) {
 			requestDesktopLayoutResize();
-		} else {
+		} else if (Executions.getCurrent() != null) {
 			Clients.evalJavaScript("if(window.ftuTheme){window.ftuTheme.syncUI();}");
 		}
 	}
@@ -95,6 +94,9 @@ public class FTUHeaderPanel extends HeaderPanel {
 	}
 
 	private void requestDesktopLayoutResize() {
+		if (Executions.getCurrent() == null) {
+			return;
+		}
 		Clients.evalJavaScript(
 			"if(window.ftuTheme){window.ftuTheme.syncUI();}"
 			+ "setTimeout(function(){"
