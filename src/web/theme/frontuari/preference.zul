@@ -65,6 +65,31 @@
 			window.ftuTheme.syncUI();
 		});
 	}
+	if (!window.__ftuResizeBound) {
+		window.__ftuResizeBound = true;
+		var resizeTimer = null;
+		var lastNorthHeight = 0;
+		window.addEventListener("resize", function() {
+			if (resizeTimer) {
+				clearTimeout(resizeTimer);
+			}
+			resizeTimer = setTimeout(function() {
+				var northEl = document.querySelector(".desktop-north");
+				if (!northEl) {
+					return;
+				}
+				var h = northEl.offsetHeight;
+				if (h > 0 && h !== lastNorthHeight) {
+					lastNorthHeight = h;
+					var layoutEl = document.querySelector(".desktop-layout");
+					var w = layoutEl && window.zk ? window.zk.Widget.$(layoutEl) : null;
+					if (w && typeof w.resize === "function") {
+						w.resize();
+					}
+				}
+			}, 60);
+		});
+	}
 })();
 ]]>
 </script>

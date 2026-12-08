@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<config-name>frontuari-theme-config</config-name>
+	<depends>zul</depends>
+	<listener>
+		<listener-class>net.frontuari.theme.listener.FTUCrossThemeLogoLifeCycle</listener-class>
+	</listener>
+</config>

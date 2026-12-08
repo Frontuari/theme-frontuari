@@ -197,6 +197,13 @@
 		width: 330px;
 	}
 }
+<%-- Allow desktop header search input to scale fluidly without overlapping session controls when browser window narrows --%>
+.desktop-header:not(.mobile) .desktop-header-left > .z-div:not(.desktop-logo-container) .global-search-box.z-bandbox,
+.desktop-header:not(.mobile) .desktop-header-left > .z-div:not(.desktop-logo-container) .global-search-box.z-bandbox > input.z-bandbox-input {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
 
 .global-search-tabpanel .window-name.z-label {
 	padding: 3px 4px;
@@ -210,10 +217,15 @@
 	color: var(--ftu-brand-text);
 }
 .global-search-tabpanel .highlight {
-	background-color: var(--ftu-warning-soft);
-	color: var(--ftu-text-primary);
+	background-color: rgba(250, 204, 21, 0.45);
+	color: inherit;
 	border-radius: 2px;
-	padding: 0 2px;
+	padding: 0;
+	margin: 0;
+}
+html[data-ftu-theme="dark"] .global-search-tabpanel .highlight {
+	background-color: rgba(251, 191, 36, 0.34);
+	color: #ffffff;
 }
 
 .menu-search-list-toolbar-cell.z-listcell > div.z-listcell-content {

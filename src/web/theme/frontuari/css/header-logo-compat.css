@@ -1,28 +1,39 @@
 /*
- * Cross-theme header logo compatibility for non-Frontuari themes (default / iceblue_c).
- * When ZK_LOGO_SMALL points to high-DPI Frontuari assets (e.g. 246x120) or custom tenant
- * logos, standard iDempiere themes render <image id="logo"/> without size constraints
- * inside a fixed 46px (36px mobile) header bar.
- * Frontuari's own header uses .desktop-header-logo and is excluded via :not(.desktop-header-logo).
+ * Cross-theme company & header logo compatibility for non-Frontuari themes (default / iceblue_c).
+ * Complements FTUCrossThemeLogoLifeCycle inline logo sizing and multi-tenant LogoWeb_ID support.
  */
-.desktop-header .desktop-header-left img.z-image:not(.desktop-header-logo) {
+.desktop-header:not(:has(.desktop-header-inner)) .desktop-header-left {
+	overflow: hidden;
+}
+
+.desktop-header .desktop-header-left img.z-image:not(.desktop-header-logo),
+.desktop-header-popup .desktop-header .desktop-header-left img.z-image:not(.desktop-header-logo) {
 	display: inline-block;
-	max-height: 38px !important;
-	max-width: 180px !important;
+	max-height: 34px !important;
+	max-width: 170px !important;
 	width: auto !important;
 	height: auto !important;
 	object-fit: contain !important;
 	vertical-align: middle;
-	margin: 0 6px 0 4px;
+	margin: 0 6px 0 2px;
 }
 
 .desktop-header.mobile .desktop-header-left img.z-image:not(.desktop-header-logo),
 .z-popup .z-anchorlayout > .z-anchorchildren > img.z-image:not(.desktop-header-logo) {
 	display: inline-block;
-	max-height: 28px !important;
-	max-width: 135px !important;
+	max-height: 26px !important;
+	max-width: 125px !important;
 	width: auto !important;
 	height: auto !important;
 	object-fit: contain !important;
 	vertical-align: middle;
+}
+
+body:not(:has(.ftu-login-center-stage)) .login-box-header-logo img,
+.about-main-panel-logo img {
+	max-height: 105px;
+	max-width: 250px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
 }

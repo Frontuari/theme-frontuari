@@ -413,6 +413,22 @@
 .mobile .activity-card .help-content {
 	font-size: 15px;
 }
+.record-info-dialog pre {
+	margin: 6px 10px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--ftu-text-primary);
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+html[data-ftu-theme="dark"] .record-info-dialog .z-north-body,
+html[data-ftu-theme="dark"] .record-info-dialog .z-center-body,
+html[data-ftu-theme="dark"] .record-info-dialog pre,
+html[data-ftu-theme="dark"] .field-record-info-dialog .z-north-body,
+html[data-ftu-theme="dark"] .field-record-info-dialog .z-north-body .z-label {
+	color: #ffffff !important;
+}
 .record-info-dialog .record-info-radiogroup {
 	padding: 6px 6px 10px 6px;
 }

@@ -136,10 +136,25 @@
 }
 .z-menu-selected > .z-menu-content,
 .z-menuitem-selected > .z-menuitem-content,
-.z-menu-content:active,
-.z-menuitem-content:active {
+.z-menu-content:active:not([disabled]),
+.z-menuitem-content:active:not([disabled]) {
 	background-color: var(--ftu-primary);
 	color: var(--ftu-text-on-primary);
+}
+.z-menu-content[disabled],
+.z-menuitem-content[disabled],
+.z-menupopup .z-menu-content[disabled],
+.z-menupopup .z-menuitem-content[disabled],
+.z-menupopup .z-menu-content[disabled]:hover,
+.z-menupopup .z-menuitem-content[disabled]:hover,
+.z-menupopup .z-menu-content[disabled]:focus,
+.z-menupopup .z-menuitem-content[disabled]:focus,
+.z-menupopup .z-menu-content[disabled]:active,
+.z-menupopup .z-menuitem-content[disabled]:active {
+	background: transparent !important;
+	background-color: transparent !important;
+	color: var(--ftu-text-disabled) !important;
+	cursor: not-allowed !important;
 }
 .z-menupopup .z-menuseparator {
 	border-bottom-color: var(--ftu-border-subtle);
@@ -350,6 +365,22 @@ input[type="radio"] {
 .z-center {
 	background: var(--ftu-bg-surface);
 	color: var(--ftu-text-primary);
+}
+.z-north-body,
+.z-south-body,
+.z-west-body,
+.z-east-body,
+.z-center-body {
+	color: var(--ftu-text-primary);
+}
+.z-north-header,
+.z-south-header,
+.z-west-header,
+.z-east-header,
+.z-center-header {
+	background: var(--ftu-bg-surface-subtle);
+	color: var(--ftu-text-primary);
+	border-bottom-color: var(--ftu-border-subtle);
 }
 .z-west-collapsed,
 .z-east-collapsed,

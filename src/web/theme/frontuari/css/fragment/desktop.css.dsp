@@ -171,17 +171,25 @@
 	align-items: center;
 	flex: 1 1 auto;
 	min-width: 0;
+	overflow: hidden;
 	margin: 0;
 	gap: 10px;
 	background-color: transparent !important;
 	border: none !important;
 }
 
+.desktop-header:not(.mobile) .desktop-header-left > .z-div:not(.desktop-logo-container) {
+	flex: 0 1 320px;
+	min-width: 105px;
+	max-width: 330px;
+}
+
 .desktop-header-right {
 	display: flex !important;
 	align-items: center;
 	justify-content: flex-end;
-	flex: 0 0 auto;
+	flex: 0 1 auto;
+	min-width: 0;
 	gap: 12px;
 }
 
@@ -243,10 +251,15 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 
 <%-- System Status Pill --%>
 .systemStatus {
-	display: inline-flex;
-	align-items: center;
+	display: inline-block;
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 240px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	vertical-align: middle;
 	padding: 3px 10px;
-	margin-left: 6px;
+	margin-left: 4px;
 	border-radius: var(--ftu-radius-pill);
 	background: var(--ftu-primary-soft);
 	color: var(--ftu-brand-text);
@@ -289,6 +302,8 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 	justify-content: flex-end;
 	float: none !important;
 	height: auto;
+	min-width: 0;
+	max-width: 100%;
 	padding-right: 2px;
 }
 .desktop-user-panel-inner {
@@ -296,11 +311,15 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 	flex-direction: column;
 	align-items: flex-end;
 	justify-content: center;
+	min-width: 0;
+	max-width: 100%;
 	gap: 1px;
 }
 .desktop-user-links {
 	display: flex !important;
 	align-items: center;
+	flex-wrap: nowrap;
+	white-space: nowrap;
 	gap: 2px;
 }
 .desktop-user-panel tr {
@@ -315,17 +334,126 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 }
 
 .desktop-header-username {
+	display: block;
+	max-width: 340px;
+	overflow: hidden;
+	text-overflow: ellipsis;
 	padding: 2px 8px;
 	border-radius: var(--ftu-radius-pill);
 	font-weight: 600;
 	font-size: 12px !important;
 	color: var(--ftu-text-primary) !important;
 	white-space: nowrap;
+	box-sizing: border-box;
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
 .desktop-header-username:hover {
 	background: var(--ftu-primary-soft);
 	color: var(--ftu-brand-text) !important;
+}
+
+<%-- Responsive Desktop Browser Window Resizing (Prevents Header & Session Info Overlap) --%>
+@media screen and (max-width: 1140px) {
+	.desktop-header:not(.mobile) .systemStatus {
+		display: none;
+	}
+}
+
+@media screen and (max-width: 960px) {
+	.desktop-header:not(.mobile) {
+		padding: 0 8px;
+	}
+	.desktop-header:not(.mobile) .desktop-header-inner {
+		gap: 8px;
+	}
+	.desktop-header:not(.mobile) .desktop-header-left,
+	.desktop-header:not(.mobile) .desktop-header-right {
+		gap: 6px;
+	}
+	.desktop-header:not(.mobile) .desktop-header-logo {
+		height: 28px;
+		min-width: 0;
+		max-width: 120px;
+	}
+	.desktop-header:not(.mobile) .desktop-header-username {
+		max-width: 250px;
+		font-size: 11.5px !important;
+		padding: 1px 6px;
+	}
+	.desktop-header:not(.mobile) .desktop-user-panel .z-toolbarbutton.link {
+		padding: 2px 4px !important;
+		font-size: 11px;
+	}
+}
+
+@media screen and (max-width: 699px) {
+	.desktop-north:has(.desktop-header:not(.mobile)),
+	.desktop-north:has(.desktop-header:not(.mobile)) > div,
+	.desktop-north:has(.desktop-header:not(.mobile)) .z-north-body,
+	.desktop-header:not(.mobile),
+	.desktop-header-popup .desktop-header:not(.mobile) {
+		height: 86px !important;
+		min-height: 86px !important;
+	}
+	.desktop-header:not(.mobile) {
+		padding: 6px 10px !important;
+	}
+	.desktop-header:not(.mobile) .desktop-header-inner {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		justify-content: space-between !important;
+		gap: 4px !important;
+	}
+	.desktop-header:not(.mobile) .desktop-header-right {
+		order: 1;
+		width: 100%;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.desktop-header:not(.mobile) .desktop-header-right > .ftu-theme-toggle {
+		flex-shrink: 0;
+		height: 28px;
+		min-width: 30px;
+		padding: 0 6px;
+	}
+	.desktop-header:not(.mobile) .desktop-user-panel {
+		flex: 1 1 auto;
+		padding-right: 0;
+	}
+	.desktop-header:not(.mobile) .desktop-header-username {
+		max-width: calc(100vw - 64px);
+	}
+	.desktop-header:not(.mobile) .desktop-user-links {
+		max-width: calc(100vw - 64px);
+		overflow-x: auto;
+	}
+	.desktop-header:not(.mobile) .desktop-header-left {
+		order: 2;
+		width: 100%;
+		gap: 6px;
+	}
+	.desktop-header:not(.mobile) .desktop-header-logo {
+		height: 24px;
+		min-width: 0;
+		max-width: 100px;
+	}
+	.desktop-header:not(.mobile) .ftu-header-menu-btn.z-button {
+		height: 30px;
+		min-width: 32px;
+		padding: 0 8px !important;
+	}
+	.desktop-header:not(.mobile) .desktop-header-left > .z-div:not(.desktop-logo-container) {
+		flex: 1 1 auto;
+		max-width: none;
+		min-width: 0;
+	}
+	.desktop-header:not(.mobile) .global-search-box.z-bandbox,
+	.desktop-header:not(.mobile) .global-search-box.z-bandbox > input.z-bandbox-input {
+		height: 30px;
+	}
+	.desktop-header:not(.mobile) .global-search-box.z-bandbox > .z-bandbox-button {
+		height: 28px;
+	}
 }
 
 .desktop-user-panel .z-toolbarbutton.link {
