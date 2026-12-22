@@ -39,6 +39,48 @@
 			}
 		}
 	}
+	var resizeTimer = null;
+	var lastNorthHeight = 0;
+	var observedHeaderEl = null;
+	var northResizeObserver = null;
+	function syncDesktopNorthLayout() {
+		var northEl = document.querySelector(".desktop-north");
+		if (!northEl) {
+			return;
+		}
+		var h = northEl.offsetHeight;
+		if (h > 0 && Math.abs(h - lastNorthHeight) >= 1) {
+			lastNorthHeight = h;
+			var layoutEl = document.querySelector(".desktop-layout");
+			var w = layoutEl && window.zk ? window.zk.Widget.$(layoutEl) : null;
+			if (w && typeof w.resize === "function") {
+				w.resize();
+			}
+		}
+	}
+	function scheduleDesktopLayoutSync(delay) {
+		if (resizeTimer) {
+			clearTimeout(resizeTimer);
+		}
+		resizeTimer = setTimeout(syncDesktopNorthLayout, typeof delay === "number" ? delay : 40);
+	}
+	function attachNorthObserver() {
+		var headerEl = document.querySelector(".desktop-north .desktop-header");
+		if (!headerEl || headerEl === observedHeaderEl) {
+			return;
+		}
+		observedHeaderEl = headerEl;
+		if (typeof window.ResizeObserver === "function") {
+			if (!northResizeObserver) {
+				northResizeObserver = new window.ResizeObserver(function() {
+					scheduleDesktopLayoutSync(40);
+				});
+			}
+			northResizeObserver.disconnect();
+			northResizeObserver.observe(headerEl);
+		}
+		scheduleDesktopLayoutSync(40);
+	}
 	window.ftuTheme = {
 		getMode: readStoredMode,
 		setMode: function(mode) {
@@ -57,6 +99,8 @@
 		},
 		syncUI: function() {
 			syncDOM(readStoredMode());
+			attachNorthObserver();
+			scheduleDesktopLayoutSync(40);
 		}
 	};
 	syncDOM(readStoredMode());
@@ -67,27 +111,9 @@
 	}
 	if (!window.__ftuResizeBound) {
 		window.__ftuResizeBound = true;
-		var resizeTimer = null;
-		var lastNorthHeight = 0;
 		window.addEventListener("resize", function() {
-			if (resizeTimer) {
-				clearTimeout(resizeTimer);
-			}
-			resizeTimer = setTimeout(function() {
-				var northEl = document.querySelector(".desktop-north");
-				if (!northEl) {
-					return;
-				}
-				var h = northEl.offsetHeight;
-				if (h > 0 && h !== lastNorthHeight) {
-					lastNorthHeight = h;
-					var layoutEl = document.querySelector(".desktop-layout");
-					var w = layoutEl && window.zk ? window.zk.Widget.$(layoutEl) : null;
-					if (w && typeof w.resize === "function") {
-						w.resize();
-					}
-				}
-			}, 60);
+			attachNorthObserver();
+			scheduleDesktopLayoutSync(60);
 		});
 	}
 })();

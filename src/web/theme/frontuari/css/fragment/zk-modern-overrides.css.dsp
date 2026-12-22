@@ -42,8 +42,12 @@
 .z-calendar th,
 .z-calendar-title,
 .z-chosenbox-item-content,
+.z-chosenbox-sel-item-cnt,
 .z-chosenbox-input,
-.z-chosenbox-popup {
+.z-chosenbox-inp,
+.z-chosenbox-popup,
+.z-chosenbox-pp,
+.z-chosenbox-option {
 	font-family: var(--ftu-font-sans);
 }
 
@@ -106,6 +110,7 @@
 .z-datebox-popup,
 .z-timebox-popup,
 .z-chosenbox-popup,
+.z-chosenbox-pp,
 .z-toolbar-popup {
 	background-color: var(--ftu-bg-surface-elevated);
 	color: var(--ftu-text-primary);
@@ -181,24 +186,83 @@
 	font-weight: 600;
 }
 .z-chosenbox {
-	background: var(--ftu-bg-input);
-	border: 1px solid var(--ftu-border-default);
-	border-radius: var(--ftu-radius-sm);
+	background: var(--ftu-bg-input) !important;
+	background-color: var(--ftu-bg-input) !important;
+	background-image: none !important;
+	border: 1px solid var(--ftu-input-border) !important;
+	border-radius: var(--ftu-radius-sm) !important;
+	color: var(--ftu-text-primary) !important;
 }
-.z-chosenbox-input {
-	color: var(--ftu-text-primary);
+.z-chosenbox-focus {
+	border-color: var(--ftu-primary) !important;
+	box-shadow: 0 0 0 3px var(--ftu-focus-ring) !important;
 }
-.z-chosenbox-item {
-	background-color: var(--ftu-primary);
-	border-color: var(--ftu-primary-active);
-	border-radius: var(--ftu-radius-xs);
+.z-chosenbox-input,
+.z-chosenbox-inp {
+	color: var(--ftu-text-primary) !important;
+	background: transparent !important;
+	border: 0 !important;
+	outline: none !important;
+	box-shadow: none !important;
+}
+.z-chosenbox-item,
+.z-chosenbox-sel-item {
+	background: var(--ftu-primary-soft-strong) !important;
+	background-color: var(--ftu-primary-soft-strong) !important;
+	background-image: none !important;
+	color: var(--ftu-text-primary) !important;
+	border: 1px solid var(--ftu-primary-border) !important;
+	border-radius: var(--ftu-radius-xs) !important;
+}
+.z-chosenbox-item-content,
+.z-chosenbox-sel-item-cnt {
+	color: var(--ftu-text-primary) !important;
+}
+.z-chosenbox-item-focus,
+.z-chosenbox-sel-item-focus {
+	background: var(--ftu-primary) !important;
+	background-color: var(--ftu-primary) !important;
+	border-color: var(--ftu-primary-hover) !important;
+	color: var(--ftu-text-on-primary) !important;
+}
+.z-chosenbox-item-focus .z-chosenbox-item-content,
+.z-chosenbox-sel-item-focus .z-chosenbox-sel-item-cnt {
+	color: var(--ftu-text-on-primary) !important;
+}
+.z-chosenbox-pp,
+.z-chosenbox-popup {
+	background: var(--ftu-bg-surface-elevated) !important;
+	background-color: var(--ftu-bg-surface-elevated) !important;
+	color: var(--ftu-text-primary) !important;
+	border: 1px solid var(--ftu-border-default) !important;
+	border-radius: var(--ftu-radius-md) !important;
+	box-shadow: var(--ftu-shadow-md) !important;
+}
+.z-chosenbox-select {
+	background: transparent !important;
+	color: var(--ftu-text-primary) !important;
 }
 .z-chosenbox-option {
-	color: var(--ftu-text-primary);
+	background-color: transparent !important;
+	color: var(--ftu-text-primary) !important;
+	padding: 5px 10px !important;
+	border-radius: var(--ftu-radius-xs);
 }
 .z-chosenbox-option:hover,
-.z-chosenbox-option-hover {
-	background: var(--ftu-primary-soft);
+.z-chosenbox-option-hover,
+.z-chosenbox-option-over {
+	background: var(--ftu-primary-soft-strong) !important;
+	background-color: var(--ftu-primary-soft-strong) !important;
+	color: var(--ftu-text-primary) !important;
+}
+.z-chosenbox-empty {
+	background: transparent !important;
+	color: var(--ftu-text-muted) !important;
+	padding: 6px 10px !important;
+}
+.z-chosenbox-empty-creatable {
+	background: var(--ftu-primary-soft) !important;
+	color: var(--ftu-brand-text) !important;
 }
 
 <%-- Datebox / Calendar Widget --%>
@@ -358,6 +422,7 @@ input[type="radio"] {
 }
 
 <%-- Borderlayout Base Regions in Dark/Light --%>
+.z-borderlayout,
 .z-north,
 .z-south,
 .z-west,

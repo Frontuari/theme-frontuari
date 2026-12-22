@@ -48,13 +48,29 @@ div.wc-highlighted-none {
 	background-color: transparent;
 	border-bottom: none;
 }
-.z-window-overlapped .z-window-header,
-.z-window-popup .z-window-header,
-.z-window-modal .z-window-header,
-.z-window-highlighted .z-window-header {
+.z-window-overlapped > .z-window-header,
+.z-window-popup > .z-window-header,
+.z-window-modal > .z-window-header,
+.z-window-highlighted > .z-window-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
 	color: var(--ftu-text-primary);
 	font-weight: 600;
 	font-size: 13.5px;
+	line-height: 1.3;
+}
+.z-window-header > .z-window-icons {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	float: none;
+	margin-left: auto;
+}
+.z-window-header > .z-caption {
+	flex: 1 1 auto;
+	min-width: 0;
 }
 .z-window-icon {
 	color: var(--ftu-text-muted);
@@ -84,11 +100,23 @@ div.wc-highlighted-none {
 	border-radius: 0 !important;
 }
 
-.z-modal-mask {
-	z-index: 1800 !important;
+.z-modal-mask,
+.z-apply-mask {
 	background: var(--ftu-modal-backdrop) !important;
 	opacity: 1 !important;
 	backdrop-filter: blur(2px);
+}
+.z-modal-mask {
+	z-index: 1800 !important;
+}
+.z-div[style*="background-color: #e4e4e4" i][style*="z-index:999" i],
+.z-div[style*="background-color:#e4e4e4" i][style*="z-index:999" i],
+.z-div[style*="background-color: #e4e4e4" i][style*="opacity:0.6" i],
+.z-div[style*="background-color: rgb(228, 228, 228)" i][style*="z-index: 999" i],
+.z-div[style*="background-color: rgb(228, 228, 228)" i][style*="opacity: 0.6" i] {
+	background-color: var(--ftu-modal-backdrop) !important;
+	opacity: 1 !important;
+	backdrop-filter: blur(1.5px);
 }
 
 <%-- WebOpenPOS Window Header Compatibility --%>
@@ -172,6 +200,26 @@ html[data-ftu-theme="dark"] .popup-dialog .dialog-content .z-label:not([class*="
 	background-color: var(--ftu-bg-surface-subtle);
 	border-top: 1px solid var(--ftu-border-subtle);
 	box-shadow: none;
+}
+
+<%-- Compact Vbox popup dialogs (e.g. WReportExportDialog with hardcoded 150px height) must auto-fit so footer buttons are never clipped --%>
+.popup-dialog.z-window-highlighted:has(> .z-window-content > .z-vbox):not(:has(.z-borderlayout)),
+.popup-dialog.z-window-modal:has(> .z-window-content > .z-vbox):not(:has(.z-borderlayout)) {
+	height: auto !important;
+	min-height: 165px;
+	max-height: 90vh;
+}
+.popup-dialog.z-window-highlighted:has(> .z-window-content > .z-vbox):not(:has(.z-borderlayout)) > .z-window-content,
+.popup-dialog.z-window-modal:has(> .z-window-content > .z-vbox):not(:has(.z-borderlayout)) > .z-window-content {
+	height: auto !important;
+	overflow: visible;
+}
+.popup-dialog > .z-window-content > .z-vbox > tbody > tr > td > .dialog-content {
+	width: 100%;
+	box-sizing: border-box;
+}
+.popup-dialog > .z-window-content > .z-vbox .dialog-content .z-label {
+	white-space: nowrap;
 }
 
 <%-- Notification Message --%>
@@ -266,6 +314,27 @@ html[data-ftu-theme="dark"] .popup-dialog .dialog-content .z-label:not([class*="
 	padding: 0 12px;
 }
 
+.attachment-dialog .z-borderlayout,
+.attachment-dialog .z-north,
+.attachment-dialog .z-center,
+.attachment-dialog .z-center-body {
+	background: var(--ftu-bg-surface) !important;
+	background-color: var(--ftu-bg-surface) !important;
+	color: var(--ftu-text-primary);
+}
 .attachment-dialog .z-north {
 	padding: 8px;
+	border-bottom: 1px solid var(--ftu-border-subtle) !important;
+}
+.attachment-dialog .z-south.dialog-footer {
+	background: var(--ftu-bg-surface-subtle) !important;
+	background-color: var(--ftu-bg-surface-subtle) !important;
+	border-top: 1px solid var(--ftu-border-subtle) !important;
+}
+.attachment-dialog .z-center-body > .z-div {
+	background: transparent !important;
+}
+.attachment-dialog .z-iframe {
+	border: 1px solid var(--ftu-border-subtle);
+	border-radius: var(--ftu-radius-sm);
 }

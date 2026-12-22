@@ -13,6 +13,12 @@
 	min-height: 52px;
 	background: transparent;
 }
+.desktop-north:has(.desktop-header:not(.mobile)),
+.desktop-north:has(.desktop-header:not(.mobile)) > div,
+.desktop-north:has(.desktop-header:not(.mobile)) .z-north-body {
+	height: auto !important;
+	min-height: 52px;
+}
 .desktop-north:has(.desktop-header.mobile),
 .desktop-north:has(.desktop-header.mobile) > div,
 .desktop-north:has(.desktop-header.mobile) .z-north-body {
@@ -25,9 +31,9 @@
 	align-items: center;
 	background: ${u:sysConfig("ZK_DESKTOP_HEADER_BACKGROUND_COLOR", "var(--ftu-header-bg)")};
 	width: 100%;
-	height: 52px;
+	height: auto;
 	min-height: 52px;
-	padding: 0 14px;
+	padding: 4px 14px;
 	box-sizing: border-box;
 	position: relative;
 }
@@ -292,7 +298,7 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 }
 .desktop-header-popup .desktop-header {
 	border: none;
-	height: 52px !important;
+	height: auto !important;
 	min-height: 52px !important;
 }
 
@@ -347,6 +353,16 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 	box-sizing: border-box;
 	transition: background-color 0.15s ease, color 0.15s ease;
 }
+.desktop-header:not(.mobile) .desktop-header-username {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	text-align: right;
+	line-height: 1.22;
+	border-radius: var(--ftu-radius-sm);
+}
 .desktop-header-username:hover {
 	background: var(--ftu-primary-soft);
 	color: var(--ftu-brand-text) !important;
@@ -361,7 +377,7 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 
 @media screen and (max-width: 960px) {
 	.desktop-header:not(.mobile) {
-		padding: 0 8px;
+		padding: 4px 8px;
 	}
 	.desktop-header:not(.mobile) .desktop-header-inner {
 		gap: 8px;
@@ -392,7 +408,7 @@ html[data-ftu-theme="dark"] .desktop-header-logo.ftu-client-header-logo {
 	.desktop-north:has(.desktop-header:not(.mobile)) .z-north-body,
 	.desktop-header:not(.mobile),
 	.desktop-header-popup .desktop-header:not(.mobile) {
-		height: 86px !important;
+		height: auto !important;
 		min-height: 86px !important;
 	}
 	.desktop-header:not(.mobile) {

@@ -40,6 +40,9 @@
 .z-south {
 	border: none;
 }
+.z-borderlayout {
+	background: var(--ftu-bg-surface);
+}
 
 .z-east-splitter-button,
 .z-west-splitter-button,

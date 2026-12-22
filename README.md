@@ -42,7 +42,8 @@ theme-frontuari/
 ├── doc/                                            # Documentación funcional versionada
 │   ├── net.frontuari.theme_v1.0.0.md
 │   ├── net.frontuari.theme_v1.0.1.md
-│   └── net.frontuari.theme_v1.1.0.md
+│   ├── net.frontuari.theme_v1.1.0.md
+│   └── net.frontuari.theme_v1.1.1.md
 ├── META-INF/
 │   ├── MANIFEST.MF                                 # Fragment-Host: org.adempiere.ui.zk
 │   └── 2Pack_1.0.0_SysConfigTheme.zip              # 2Pack manual con 5 variables AD_SysConfig de tema
@@ -57,7 +58,7 @@ theme-frontuari/
 └── src/
     ├── metainfo/zk/
     │   ├── config.xml                              # Registro ZK UiLifeCycle (FTUCrossThemeLogoLifeCycle)
-    │   └── lang-addon.xml                          # Registro ZK addon "frontuari theme" (v202612081500) + header-logo-compat.css
+    │   └── lang-addon.xml                          # Registro ZK addon "frontuari theme" (v202612221630) + header-logo-compat.css
     ├── net/frontuari/theme/
     │   ├── listener/
     │   │   ├── FTUCrossThemeLogoLifeCycle.java     # UiLifeCycle transversal para LogoWeb_ID y escala proporcional en otros temas
@@ -65,7 +66,7 @@ theme-frontuari/
     │   └── panel/
     │       └── FTUHeaderPanel.java                 # Subclase de HeaderPanel para tema frontuari (logos, toggle tema, resize móvil)
     └── web/theme/frontuari/
-        ├── preference.zul                          # Motor JS window.ftuTheme (Light/Dark) + observer resize + font icons
+        ├── preference.zul                          # Motor JS window.ftuTheme (Light/Dark) + ResizeObserver en .desktop-north .desktop-header + font icons
         ├── css/
         │   ├── theme.css.dsp, header-logo-compat.css, themeie/thememoz/themesaf.css.dsp
         │   └── fragment/ (33 archivos .css.dsp)    # variables, zk-modern-overrides, desktop, login, adwindow, application-menu, grid, gadget-kpi, keikai, etc.
@@ -86,7 +87,7 @@ Este plugin es un **Fragmento OSGi** (`Fragment-Host: org.adempiere.ui.zk`; sin 
 | `META-INF/MANIFEST.MF` | N/A | `Fragment-Host: org.adempiere.ui.zk` | N/A | Acopla `/web/theme/frontuari/*`, `/metainfo/zk/*`, `/OSGI-INF/*` y `net.frontuari.theme.*` al classloader de `org.adempiere.ui.zk`. |
 | `OSGI-INF/ftucrossthemelogo.xml` | `net.frontuari.theme.listener.FTUCrossThemeLogoRegistrar` | `org.adempiere.base.event.AbstractEventHandler` (`IEventTopics.AFTER_LOGIN`, `immediate="true"`) | N/A | Asegura el registro único de `FTUCrossThemeLogoLifeCycle` sobre el `Configuration` del `WebApp` ZK al activar/refrescar el bundle y antes de crear el escritorio. |
 | `src/metainfo/zk/config.xml` | `net.frontuari.theme.listener.FTUCrossThemeLogoLifeCycle` | `org.zkoss.zk.ui.util.UiLifeCycle` (`frontuari-theme-config`) | N/A | Extiende el soporte de `ThemeManager.getClientWebLogo()` (`AD_ClientInfo.LogoWeb_ID`) y dimensionamiento proporcional de logos a `HeaderPanel`, Login, Rol y `AboutWindow` cuando se usan otros temas (`default`, `iceblue_c`). |
-| `src/metainfo/zk/lang-addon.xml` | N/A | ZK Language Addon (`frontuari theme`) | N/A | Registra la hoja global `~./theme/frontuari/css/header-logo-compat.css` y el módulo JS virtual `net.frontuari.theme` (`version="202612081500"`). |
+| `src/metainfo/zk/lang-addon.xml` | N/A | ZK Language Addon (`frontuari theme`) | N/A | Registra la hoja global `~./theme/frontuari/css/header-logo-compat.css` y el módulo JS virtual `net.frontuari.theme` (`version="202612221630"`). |
 | `src/web/theme/frontuari/zul/desktop/header.zul` | `net.frontuari.theme.panel.FTUHeaderPanel` | `use="net.frontuari.theme.panel.FTUHeaderPanel"` | N/A | Extiende `org.adempiere.webui.panel.HeaderPanel` en el tema `frontuari` para logos multi-compañía, modo claro/oscuro y layout móvil. |
 
 #### Tablas y Columnas
@@ -98,8 +99,9 @@ Este plugin **no crea ni modifica tablas ni columnas** en la base de datos de iD
 3. **`[RESUELTO v1.0.1]` Seguridad de tipos y ejecución ZK en `FTUHeaderPanel`:** Se sustituyó el cast directo `(Image) getFellowIfAny("logo")` por *pattern matching* seguro (`instanceof Image logoImage`) y se añadió guarda `Executions.getCurrent() != null` antes de invocar `Clients.evalJavaScript(...)` en `onCreate()` y `requestDesktopLayoutResize()`, evitando `ClassCastException` y `NullPointerException` fuera de una ejecución ZK activa.
 4. **`[RESUELTO v1.1.0]` Soporte transversal de `LogoWeb_ID` y escalado proporcional en temas estándar (`default` / `iceblue_c`):** Se incorporaron `FTUCrossThemeLogoLifeCycle` (`src/metainfo/zk/config.xml`), `FTUCrossThemeLogoRegistrar` (`OSGI-INF/ftucrossthemelogo.xml`) y `header-logo-compat.css` (`lang-addon.xml`), permitiendo que `HeaderPanel` en temas no-Frontuari cargue `ThemeManager.getClientWebLogo()` y escale logos de alta resolución (`246x120 px` / `328x160 px`) sin desbordar la barra de `46px`.
 5. **`[RESUELTO v1.1.0]` Ajustes de legibilidad Modo Oscuro, búsqueda global y redimensionamiento de escritorio:** Se corrigieron el texto blanco en el diálogo de bitácora (`adwindow.css.dsp`), los ítems deshabilitados en menús de procesos (`zk-modern-overrides.css.dsp`), el espaciado en resaltados de búsqueda global (`application-menu.css.dsp`) y la adaptación responsiva de cabecera al redimensionar la ventana del navegador (`desktop.css.dsp` + `preference.zul`).
-6. **`[INFORMATIVO]` Herencia de `Service-Component` desde el host OSGi:** `OSGI-INF/ftucrossthemelogo.xml` es descubierto automáticamente por Apache Felix SCR a través del encabezado `Service-Component: OSGI-INF/*.xml` declarado en el bundle host `org.adempiere.ui.zk`.
-7. **`[INFORMATIVO]` JAR precompilado versionado en el repositorio:** Se conserva `plugins/net.frontuari.theme_12.0.0.202501160906.jar` en el repositorio histórico sin eliminar hasta decisión explícita del equipo.
+6. **`[RESUELTO v1.1.1]` Correcciones visuales en modales compactos, cabecera multi-línea, Anexo en Modo Oscuro y multiselección `Chosenbox`:** Se corrigió el recorte de botones en diálogos compactos `Vbox` como `WReportExportDialog` y el encabezado flex de modales (`window.css.dsp`), se habilitó el salto de línea hacia abajo en la información de sesión de escritorio con `ResizeObserver` automático sobre `.desktop-north` (`desktop.css.dsp`, `preference.zul`), se eliminaron el área central blanca de `WAttachment` y la máscara gris claro inline de `Mask` en Modo Oscuro (`zk-modern-overrides.css.dsp`, `borderlayout.css.dsp`, `window.css.dsp`), y se incorporaron reglas `!important` para `Chosenbox` (`.z-chosenbox-pp`/`.z-chosenbox-popup`, `.z-chosenbox-inp`, `.z-chosenbox-sel-item`, `.z-chosenbox-option-over`) que prevalecen sobre la carga diferida de `chosenbox.css.dsp` (`zk-modern-overrides.css.dsp`).
+7. **`[INFORMATIVO]` Herencia de `Service-Component` desde el host OSGi:** `OSGI-INF/ftucrossthemelogo.xml` es descubierto automáticamente por Apache Felix SCR a través del encabezado `Service-Component: OSGI-INF/*.xml` declarado en el bundle host `org.adempiere.ui.zk`.
+8. **`[INFORMATIVO]` JAR precompilado versionado en el repositorio:** Se conserva `plugins/net.frontuari.theme_12.0.0.202501160906.jar` en el repositorio histórico sin eliminar hasta decisión explícita del equipo.
 
 ---
 
@@ -114,9 +116,9 @@ Este plugin no define variables propietarias nuevas; utiliza y configura **8 var
 | `ZK_LOGO_SMALL` | `String` / `"~./theme/frontuari/images/header-logo.png"` *(en `2Pack_1.0.0`)* | `System` | `2Pack_1.0.0_SysConfigTheme.zip`, `FTUHeaderPanel.java:L44`, `FTUCrossThemeLogoLifeCycle.java:L132` | Logotipo de cabecera por defecto (`246x120 px`); `FTUHeaderPanel` lo alterna con `header-logo-dark.png` en modo oscuro cuando la compañía no define `LogoWeb_ID`, y `FTUCrossThemeLogoLifeCycle` lo escala a `34px` (`26px` móvil) en otros temas. |
 | `ZK_BROWSER_TITLE` | `String` / `"ERP iDempiere Powered By frontuari"` *(en `2Pack_1.0.0`)* | `System` | `2Pack_1.0.0_SysConfigTheme.zip` | Título mostrado en la pestaña del navegador web. |
 | `ZK_BROWSER_ICON` | `String` / `"~./theme/frontuari/images/icon.png"` *(en `2Pack_1.0.0`)* | `System` | `2Pack_1.0.0_SysConfigTheme.zip` | Favicon (`64x64 px`) de la pestaña del navegador web. |
-| `ZK_THEME_USE_FONT_ICON_FOR_IMAGE` | `Boolean` / `true` | `System` | `src/web/theme/frontuari/preference.zul:L114` | Habilita el renderizado con iconos tipográficos (*Font Icons*) en lugar de imágenes bitmap clásicas. |
+| `ZK_THEME_USE_FONT_ICON_FOR_IMAGE` | `Boolean` / `true` | `System` | `src/web/theme/frontuari/preference.zul:L140` | Habilita el renderizado con iconos tipográficos (*Font Icons*) en lugar de imágenes bitmap clásicas. |
 | `ZK_DESKTOP_HEADER_MESSAGE_VALUE` | `String` / `null` | `System` | `src/web/theme/frontuari/zul/desktop/header.zul:L9` | Clave de `AD_Message` traducida y mostrada en el badge `.systemStatus` de la barra superior del escritorio. |
-| `ZK_DESKTOP_HEADER_BACKGROUND_COLOR` | `String` / `"var(--ftu-header-bg)"` | `System` | `src/web/theme/frontuari/css/fragment/desktop.css.dsp:L26` | Permite sobrescribir el color de fondo de `.desktop-header` mediante la función DSP `u:sysConfig(...)`. |
+| `ZK_DESKTOP_HEADER_BACKGROUND_COLOR` | `String` / `"var(--ftu-header-bg)"` | `System` | `src/web/theme/frontuari/css/fragment/desktop.css.dsp:L32` | Permite sobrescribir el color de fondo de `.desktop-header` mediante la función DSP `u:sysConfig(...)`. |
 
 ---
 
